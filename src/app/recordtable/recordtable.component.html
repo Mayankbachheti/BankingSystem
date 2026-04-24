@@ -1,0 +1,43 @@
+<div class="container mt-4">
+    <div class="text-center mb-3">
+        <input type="date" [(ngModel)]="selectedDate"
+            class="form-control d-inline-block w-auto text-center me-2 shadow-sm">
+
+        <button (click)="filterByDate()" class="btn btn-success shadow-sm">
+            Filter
+        </button>
+    </div>
+
+    <table class="table table-primary table-striped table-hover mx-auto text-center align-middle">
+
+        <thead class="table-dark">
+            <tr>
+                <th>Date</th>
+                <th class="text-start">Description</th>
+                <th>Type</th>
+                <th (click)="sortByAmount()" style="cursor:pointer;">
+                    Amount ($)
+                </th>
+                <th>Balance</th>
+            </tr>
+        </thead>
+
+        <tbody>
+            <tr *ngFor="let t of ftx">
+                <td>{{ t.date }}</td>
+                <td class="text-start">{{ t.description }}</td>
+                <td>
+                    {{ t.type }}
+                </td>
+                <td>{{ t.amount }}</td>
+                <td>{{ t.balance }}</td>
+            </tr>
+            <tr *ngIf="ftx.length === 0">
+                <td colspan="5" class="text-center text-muted">
+                    No transactions found for the selected date.
+                </td>
+        </tbody>
+
+    </table>
+
+</div>
